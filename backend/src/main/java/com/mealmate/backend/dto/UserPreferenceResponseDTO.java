@@ -17,8 +17,6 @@ public class UserPreferenceResponseDTO {
 
     private String budget;
 
-    private String region;
-
     private String allergies;
 
     private String dislikedFoods;
@@ -30,4 +28,36 @@ public class UserPreferenceResponseDTO {
     private Boolean seasonalFood;
 
     private Boolean aiAutoUpdate;
+
+    private String activityLevel;
+
+    private String occupation;
+
+    private String wakeUpTime;
+
+    private String breakfastTime;
+
+    private String lunchTime;
+
+    private String dinnerTime;
+
+    private String sleepTime;
+
+    private String workStartTime;
+
+    private String workEndTime;
+
+    private String city;
+
+    private String state;
+
+    private Boolean hosteller;
+
+    private String hostelMessTiming;
+
+    private Integer waterGoal;
+
+    private Boolean workout;
+
+    private String workoutTime;
 }

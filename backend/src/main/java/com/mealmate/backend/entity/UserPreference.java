@@ -36,7 +36,7 @@ public class UserPreference {
     // Medium
     // High
 
-    private String region;
+    //private String region;
     // North India
     // South India
     // East India
@@ -55,4 +55,35 @@ public class UserPreference {
     private Boolean seasonalFood;
 
     private Boolean aiAutoUpdate;
+    private String activityLevel;
+
+    private String occupation;
+
+    private String wakeUpTime;
+
+    private String breakfastTime;
+
+    private String lunchTime;
+
+    private String dinnerTime;
+
+    private String sleepTime;
+
+    private String workStartTime;
+
+    private String workEndTime;
+
+    private String city;
+
+    private String state;
+
+    private Boolean hosteller;
+
+    private String hostelMessTiming;
+
+    private Integer waterGoal;
+
+    private Boolean workout;
+
+    private String workoutTime;
 }

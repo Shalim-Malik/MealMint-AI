@@ -1,12 +1,15 @@
 import { useState } from "react";
-
+import { savePreferences } from "../../services/preferenceService";
 function Preferences() {
+
+    const [showOptional, setShowOptional] = useState(false);
 
     const [formData, setFormData] = useState({
         dietType: "",
         goal: "",
         budget: "",
-        region: "",
+        city: "",
+        state: "",
         allergies: "",
         dislikedFoods: "",
         mealsPerDay: "",
@@ -26,15 +29,28 @@ function Preferences() {
 
     };
 
-    const handleSubmit = (e) => {
+   const handleSubmit = async (e) => {
 
-        e.preventDefault();
+       e.preventDefault();
 
-        console.log(formData);
+       try {
 
-        alert("Preferences Saved");
+           const response = await savePreferences(formData);
 
-    };
+           console.log(response);
+
+           alert("Preferences Saved Successfully");
+
+       } catch (error) {
+
+           console.error(error);
+
+           alert(
+               error.response?.data?.message ||
+               "Failed to save preferences"
+           );
+       }
+   };
 
     return (
 
@@ -46,13 +62,23 @@ function Preferences() {
 
                     <div className="card shadow p-5 rounded-4">
 
-                        <h2 className="text-center text-success fw-bold mb-4">
-                            Meal Preferences
+                        <h2 className="text-center text-success fw-bold">
+                            Personalize Your Meals
                         </h2>
+
+                        <p className="text-center text-muted mb-5">
+                            Tell us a few things to make your AI recommendations better.
+                        </p>
 
                         <form onSubmit={handleSubmit}>
 
-                            {/* Diet Type */}
+                            {/* QUICK PREFERENCES */}
+
+                            <h5 className="fw-bold mb-3">
+                                🍽️ Quick Preferences
+                            </h5>
+
+                            {/* Diet */}
 
                             <div className="mb-3">
 
@@ -70,8 +96,8 @@ function Preferences() {
                                     <option value="">Select</option>
                                     <option>Vegetarian</option>
                                     <option>Non Vegetarian</option>
+                                    <option>Eggetarian</option>
                                     <option>Vegan</option>
-                                    <option>Jain</option>
 
                                 </select>
 
@@ -95,7 +121,6 @@ function Preferences() {
                                     <option value="">Select</option>
                                     <option>Weight Loss</option>
                                     <option>Weight Gain</option>
-                                    <option>Muscle Gain</option>
                                     <option>Maintain</option>
 
                                 </select>
@@ -107,7 +132,7 @@ function Preferences() {
                             <div className="mb-3">
 
                                 <label className="form-label">
-                                    Budget
+                                    Daily Food Budget
                                 </label>
 
                                 <select
@@ -126,152 +151,224 @@ function Preferences() {
 
                             </div>
 
-                            {/* Region */}
+                            {/* City */}
 
-                            <div className="mb-3">
+                            <div className="row">
 
-                                <label className="form-label">
-                                    Region
-                                </label>
+                                <div className="col-md-6 mb-3">
 
-                                <select
-                                    className="form-select"
-                                    name="region"
-                                    value={formData.region}
-                                    onChange={handleChange}
+                                    <label className="form-label">
+                                        City
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        name="city"
+                                        placeholder="Greater Noida"
+                                        value={formData.city}
+                                        onChange={handleChange}
+                                    />
+
+                                </div>
+
+                                <div className="col-md-6 mb-3">
+
+                                    <label className="form-label">
+                                        State
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        name="state"
+                                        placeholder="Uttar Pradesh"
+                                        value={formData.state}
+                                        onChange={handleChange}
+                                    />
+
+                                </div>
+
+                            </div>
+
+                            {/* OPTIONAL SECTION */}
+
+                            <div className="border rounded-4 p-4 mt-4 mb-4">
+
+                                <div className="d-flex justify-content-between align-items-center">
+
+                                    <div>
+
+                                        <h5 className="fw-bold mb-1">
+                                            ✨ Personalize Further
+                                        </h5>
+
+                                        <p className="text-muted mb-0">
+                                            Optional preferences for better recommendations.
+                                        </p>
+
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        className="btn btn-outline-success"
+                                        onClick={() =>
+                                            setShowOptional(!showOptional)
+                                        }
+                                    >
+                                        {showOptional ? "Hide" : "Add"}
+                                    </button>
+
+                                </div>
+
+                                {showOptional && (
+
+                                    <div className="mt-4">
+
+                                        {/* Allergies */}
+
+                                        <div className="mb-3">
+
+                                            <label className="form-label">
+                                                Allergies
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Milk, Peanut"
+                                                name="allergies"
+                                                value={formData.allergies}
+                                                onChange={handleChange}
+                                            />
+
+                                        </div>
+
+                                        {/* Disliked Foods */}
+
+                                        <div className="mb-3">
+
+                                            <label className="form-label">
+                                                Foods You Dislike
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Brinjal, Mushroom"
+                                                name="dislikedFoods"
+                                                value={formData.dislikedFoods}
+                                                onChange={handleChange}
+                                            />
+
+                                        </div>
+
+                                        {/* Meals */}
+
+                                        <div className="mb-3">
+
+                                            <label className="form-label">
+                                                Meals Per Day
+                                            </label>
+
+                                            <select
+                                                className="form-select"
+                                                name="mealsPerDay"
+                                                value={formData.mealsPerDay}
+                                                onChange={handleChange}
+                                            >
+
+                                                <option value="">Select</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5</option>
+
+                                            </select>
+
+                                        </div>
+
+                                        {/* Spicy */}
+
+                                        <div className="form-check mb-2">
+
+                                            <input
+                                                className="form-check-input"
+                                                type="checkbox"
+                                                name="spicyFood"
+                                                checked={formData.spicyFood}
+                                                onChange={handleChange}
+                                            />
+
+                                            <label className="form-check-label">
+                                                I like spicy food
+                                            </label>
+
+                                        </div>
+
+                                        {/* Seasonal */}
+
+                                        <div className="form-check mb-2">
+
+                                            <input
+                                                className="form-check-input"
+                                                type="checkbox"
+                                                name="seasonalFood"
+                                                checked={formData.seasonalFood}
+                                                onChange={handleChange}
+                                            />
+
+                                            <label className="form-check-label">
+                                                Prefer seasonal food
+                                            </label>
+
+                                        </div>
+
+                                        {/* AI */}
+
+                                        <div className="form-check">
+
+                                            <input
+                                                className="form-check-input"
+                                                type="checkbox"
+                                                name="aiAutoUpdate"
+                                                checked={formData.aiAutoUpdate}
+                                                onChange={handleChange}
+                                            />
+
+                                            <label className="form-check-label">
+                                                Allow AI to improve recommendations automatically
+                                            </label>
+
+                                        </div>
+
+                                    </div>
+
+                                )}
+
+                            </div>
+
+                            {/* BUTTONS */}
+
+                            <div className="d-flex gap-3">
+
+                                <button
+                                    type="button"
+                                    className="btn btn-outline-secondary w-50"
+                                    onClick={() =>
+                                        window.history.back()
+                                    }
                                 >
+                                    Skip for Now
+                                </button>
 
-                                    <option value="">Select</option>
-                                    <option>North India</option>
-                                    <option>South India</option>
-                                    <option>East India</option>
-                                    <option>West India</option>
-
-                                </select>
-
-                            </div>
-
-                            {/* Allergies */}
-
-                            <div className="mb-3">
-
-                                <label className="form-label">
-                                    Allergies
-                                </label>
-
-                                <input
-                                    type="text"
-                                    className="form-control"
-                                    placeholder="Milk, Peanut"
-                                    name="allergies"
-                                    value={formData.allergies}
-                                    onChange={handleChange}
-                                />
-
-                            </div>
-
-                            {/* Disliked Foods */}
-
-                            <div className="mb-3">
-
-                                <label className="form-label">
-                                    Disliked Foods
-                                </label>
-
-                                <input
-                                    type="text"
-                                    className="form-control"
-                                    placeholder="Brinjal, Mushroom"
-                                    name="dislikedFoods"
-                                    value={formData.dislikedFoods}
-                                    onChange={handleChange}
-                                />
-
-                            </div>
-
-                            {/* Meals Per Day */}
-
-                            <div className="mb-4">
-
-                                <label className="form-label">
-                                    Meals Per Day
-                                </label>
-
-                                <select
-                                    className="form-select"
-                                    name="mealsPerDay"
-                                    value={formData.mealsPerDay}
-                                    onChange={handleChange}
+                                <button
+                                    type="submit"
+                                    className="btn btn-success w-50"
                                 >
-
-                                    <option value="">Select</option>
-                                    <option>3</option>
-                                    <option>4</option>
-                                    <option>5</option>
-                                    <option>6</option>
-
-                                </select>
+                                    Save Preferences
+                                </button>
 
                             </div>
-
-                            {/* Checkboxes */}
-
-                            <div className="form-check mb-2">
-
-                                <input
-                                    className="form-check-input"
-                                    type="checkbox"
-                                    name="spicyFood"
-                                    checked={formData.spicyFood}
-                                    onChange={handleChange}
-                                />
-
-                                <label className="form-check-label">
-                                    Spicy Food
-                                </label>
-
-                            </div>
-
-                            <div className="form-check mb-2">
-
-                                <input
-                                    className="form-check-input"
-                                    type="checkbox"
-                                    name="seasonalFood"
-                                    checked={formData.seasonalFood}
-                                    onChange={handleChange}
-                                />
-
-                                <label className="form-check-label">
-                                    Seasonal Food
-                                </label>
-
-                            </div>
-
-                            <div className="form-check mb-4">
-
-                                <input
-                                    className="form-check-input"
-                                    type="checkbox"
-                                    name="aiAutoUpdate"
-                                    checked={formData.aiAutoUpdate}
-                                    onChange={handleChange}
-                                />
-
-                                <label className="form-check-label">
-                                    AI Auto Update
-                                </label>
-
-                            </div>
-
-                            <button
-                                type="submit"
-                                className="btn btn-success w-100"
-                            >
-
-                                Save Preferences
-
-                            </button>
 
                         </form>
 

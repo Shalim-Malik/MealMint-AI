@@ -362,7 +362,7 @@ Rules:
                 preference.getDietType(),
                 preference.getGoal(),
                 preference.getBudget(),
-                preference.getRegion(),
+                //preference.getRegion(),
                 preference.getAllergies(),
                 preference.getDislikedFoods(),
                 preference.getMealsPerDay(),

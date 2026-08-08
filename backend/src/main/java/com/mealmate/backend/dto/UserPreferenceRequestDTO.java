@@ -7,15 +7,13 @@ import lombok.Setter;
 @Setter
 public class UserPreferenceRequestDTO {
 
-    private Long userId;
+    //private Long userId;
 
     private String dietType;
 
     private String goal;
 
     private String budget;
-
-    private String region;
 
     private String allergies;
 
@@ -28,4 +26,36 @@ public class UserPreferenceRequestDTO {
     private Boolean seasonalFood;
 
     private Boolean aiAutoUpdate;
+
+    private String activityLevel;
+
+    private String occupation;
+
+    private String wakeUpTime;
+
+    private String breakfastTime;
+
+    private String lunchTime;
+
+    private String dinnerTime;
+
+    private String sleepTime;
+
+    private String workStartTime;
+
+    private String workEndTime;
+
+    private String city;
+
+    private String state;
+
+    private Boolean hosteller;
+
+    private String hostelMessTiming;
+
+    private Integer waterGoal;
+
+    private Boolean workout;
+
+    private String workoutTime;
 }
