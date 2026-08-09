@@ -187,11 +187,32 @@ public class MealPlanServiceImpl implements MealPlanService {
     public MealPlanResponseDTO getTodayMealPlan(Long userId) {
 
         MealPlan mealPlan = mealPlanRepository
-                .findByUserIdAndMealDate(userId, LocalDate.now())
+                .findFirstByUserIdAndMealDateOrderByIdDesc(userId, LocalDate.now())
                 .orElseThrow(() ->
                         new ResourceNotFoundException("No meal plan found for today"));
 
         return mapToResponse(mealPlan);
+    }
+    @Override
+    public GenerateMealPlanResponseDTO getTodayMealPlan(String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
+
+        MealPlan mealPlan = mealPlanRepository
+                .findFirstByUserIdAndMealDateOrderByIdDesc(user.getId(), LocalDate.now())
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("No meal plan found for today"));
+
+        GenerateMealPlanResponseDTO response = new GenerateMealPlanResponseDTO();
+
+        response.setBreakfast(toAiMealDTO(mealPlan.getBreakfast()));
+        response.setLunch(toAiMealDTO(mealPlan.getLunch()));
+        response.setSnack(toAiMealDTO(mealPlan.getSnack()));
+        response.setDinner(toAiMealDTO(mealPlan.getDinner()));
+
+        return response;
     }
     @Override
     public GroceryListResponseDTO generateGroceryList(Long userId) {
@@ -263,12 +284,12 @@ public class MealPlanServiceImpl implements MealPlanService {
         mealPlanRepository.delete(mealPlan);
     }
     @Override
-    public GenerateMealPlanResponseDTO generateMealPlan(Long userId) {
+    public GenerateMealPlanResponseDTO generateMealPlan(String email) {
 
-
-
-        User user = userRepository.findById(userId)
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        Long userId = user.getId();
 
         UserPreference preference = userPreferenceRepository.findByUserId(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User Preference not found"));
@@ -362,7 +383,7 @@ Rules:
                 preference.getDietType(),
                 preference.getGoal(),
                 preference.getBudget(),
-                //preference.getRegion(),
+                preference.getRegion(),
                 preference.getAllergies(),
                 preference.getDislikedFoods(),
                 preference.getMealsPerDay(),
@@ -405,7 +426,25 @@ Rules:
 
         return response;
     }
+    private AiMealDTO toAiMealDTO(Meal meal) {
 
+        AiMealDTO dto = new AiMealDTO();
+
+        dto.setMealName(meal.getMealName());
+        dto.setDescription(meal.getDescription());
+        dto.setCategory(meal.getCategory());
+        dto.setCalories(meal.getCalories());
+        dto.setProtein(meal.getProtein());
+        dto.setCarbs(meal.getCarbs());
+        dto.setFats(meal.getFats());
+        dto.setMealType(meal.getMealType());
+        dto.setIngredients(meal.getIngredients());
+        dto.setRecipe(meal.getRecipe());
+        dto.setPreparationTime(meal.getPreparationTime());
+        dto.setIsVeg(meal.getIsVeg());
+
+        return dto;
+    }
     private MealPlanResponseDTO mapToResponse(MealPlan mealPlan) {
 
         MealPlanResponseDTO response = new MealPlanResponseDTO();

@@ -8,6 +8,11 @@ import java.util.List;
 import java.util.Optional;
 
 public interface MealPlanRepository extends JpaRepository<MealPlan, Long> {
-    Optional<MealPlan> findByUserIdAndMealDate(Long userId, LocalDate mealDate);
+
+    Optional<MealPlan> findFirstByUserIdAndMealDateOrderByIdDesc(
+            Long userId,
+            LocalDate mealDate
+    );
+
     List<MealPlan> findByUserIdOrderByMealDateDesc(Long userId);
 }

@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
 
 import java.util.List;
 
@@ -39,6 +40,14 @@ public class MealPlanController {
 
         return ResponseEntity.ok(mealPlanService.getTodayMealPlan(userId));
     }
+    @GetMapping("/today")
+    public ResponseEntity<GenerateMealPlanResponseDTO> getTodayMealPlan(
+            Authentication authentication) {
+
+        return ResponseEntity.ok(
+                mealPlanService.getTodayMealPlan(authentication.getName())
+        );
+    }
     @GetMapping("/weekly/{userId}")
     public ResponseEntity<List<MealPlanResponseDTO>> getWeeklyMealPlans(
             @PathVariable Long userId) {
@@ -68,10 +77,10 @@ public class MealPlanController {
     }
     @PostMapping("/generate")
     public ResponseEntity<GenerateMealPlanResponseDTO> generateMealPlan(
-            @RequestBody GenerateMealPlanRequestDTO requestDTO) {
+            Authentication authentication) {
 
         return ResponseEntity.ok(
-                mealPlanService.generateMealPlan(requestDTO.getUserId())
+                mealPlanService.generateMealPlan(authentication.getName())
         );
     }
     @GetMapping("/grocery-list/{userId}")

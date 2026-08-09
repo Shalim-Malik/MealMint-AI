@@ -36,7 +36,7 @@ public class UserPreference {
     // Medium
     // High
 
-    //private String region;
+    private String region;
     // North India
     // South India
     // East India

@@ -1,8 +1,8 @@
-
-
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { signup } from "../../services/authService";
 function Signup() {
+    const navigate = useNavigate();
     const [formData, setFormData] = useState({
         fullName: "",
         email: "",
@@ -24,17 +24,9 @@ function Signup() {
 
         try {
 
-            await signup(formData);
+           await signup(formData);
 
-            alert("Signup Successful");
-
-            setFormData({
-                fullName: "",
-                email: "",
-                password: "",
-                confirmPassword: "",
-                phoneNumber: ""
-            });
+           navigate("/login");
 
         } catch (error) {
 

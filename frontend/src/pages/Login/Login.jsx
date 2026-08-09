@@ -19,18 +19,15 @@ const handleChange = (e) => {
 
 const handleSubmit = async (e) => {
 
-
     e.preventDefault();
 
     try {
 
-        const response = await login(formData);
+       const response = await login(formData);
 
        localStorage.setItem("token", response.token);
 
-        alert("Login Successful");
-
-        navigate("/dashboard");
+       navigate("/dashboard");
 
     } catch (error) {
 

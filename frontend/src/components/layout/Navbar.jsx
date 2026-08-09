@@ -1,7 +1,9 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
 
 function Navbar() {
-
+const navigate = useNavigate();
+const token = localStorage.getItem("token");
     return (
 
         <nav
@@ -39,53 +41,90 @@ function Navbar() {
                     id="navbarNav"
                 >
 
-                    <ul className="navbar-nav ms-auto align-items-center">
+     <ul className="navbar-nav ms-auto align-items-center">
 
-                        <li className="nav-item mx-2">
+         {!token ? (
+             <>
+                 <li className="nav-item mx-2">
+                     <Link
+                         className="nav-link fw-semibold text-dark"
+                         to="/"
+                     >
+                         Home
+                     </Link>
+                 </li>
 
-                            <Link
-                                className="nav-link fw-semibold text-dark"
-                                to="/"
-                            >
-                                Home
-                            </Link>
+                 <li className="nav-item mx-2">
+                     <a
+                         className="nav-link fw-semibold text-dark"
+                         href="#features"
+                     >
+                         Features
+                     </a>
+                 </li>
 
-                        </li>
+                 <li className="nav-item mx-2">
+                     <Link
+                         className="nav-link fw-semibold text-dark"
+                         to="/login"
+                     >
+                         Login
+                     </Link>
+                 </li>
 
-                        <li className="nav-item mx-2">
+                 <li className="nav-item ms-3">
+                     <Link
+                         to="/signup"
+                         className="btn btn-success rounded-pill px-4"
+                     >
+                         Get Started
+                     </Link>
+                 </li>
+             </>
+         ) : (
+             <>
+                 <li className="nav-item mx-2">
+                     <Link
+                         className="nav-link fw-semibold text-dark"
+                         to="/dashboard"
+                     >
+                         Dashboard
+                     </Link>
+                 </li>
 
-                            <a
-                                className="nav-link fw-semibold text-dark"
-                                href="#features"
-                            >
-                                Features
-                            </a>
+                 <li className="nav-item mx-2">
+                     <Link
+                         className="nav-link fw-semibold text-dark"
+                         to="/preferences"
+                     >
+                         Preferences
+                     </Link>
+                 </li>
 
-                        </li>
+                 <li className="nav-item mx-2">
+                     <Link
+                         className="nav-link fw-semibold text-dark"
+                         to="/profile"
+                     >
+                         Profile
+                     </Link>
+                 </li>
 
-                        <li className="nav-item mx-2">
+                 <li className="nav-item ms-3">
+                     <button
+                         className="btn btn-danger rounded-pill px-4"
+                         onClick={() => {
+                             localStorage.removeItem("token");
+                             navigate("/login");
+                         }}
+                     >
+                         Logout
+                     </button>
+                 </li>
+             </>
+         )}
 
-                            <Link
-                                className="nav-link fw-semibold text-dark"
-                                to="/login"
-                            >
-                                Login
-                            </Link>
-
-                        </li>
-
-                        <li className="nav-item ms-3">
-
-                            <Link
-                                to="/signup"
-                                className="btn btn-success rounded-pill px-4"
-                            >
-                                Get Started
-                            </Link>
-
-                        </li>
-
-                    </ul>
+     </ul>
 
                 </div>
 
