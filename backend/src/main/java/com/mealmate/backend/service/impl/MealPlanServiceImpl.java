@@ -117,16 +117,19 @@ public class MealPlanServiceImpl implements MealPlanService {
                 .collect(Collectors.toList());
     }
     @Override
-    public List<MealPlanResponseDTO> getWeeklyMealPlans(Long userId) {
+    public List<MealPlanResponseDTO> getWeeklyMealPlans(String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
 
         return mealPlanRepository
-                .findByUserIdOrderByMealDateDesc(userId)
+                .findByUserIdOrderByMealDateDesc(user.getId())
                 .stream()
                 .limit(7)
                 .map(this::mapToResponse)
                 .toList();
     }
-
     @Override
     public MealPlanResponseDTO getMealPlanById(Long id) {
 
@@ -215,10 +218,14 @@ public class MealPlanServiceImpl implements MealPlanService {
         return response;
     }
     @Override
-    public GroceryListResponseDTO generateGroceryList(Long userId) {
+    public GroceryListResponseDTO generateGroceryList(String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
 
         List<MealPlan> mealPlans =
-                mealPlanRepository.findByUserIdOrderByMealDateDesc(userId);
+                mealPlanRepository.findByUserIdOrderByMealDateDesc(user.getId());
 
         Set<String> groceryItems = new HashSet<>();
 
@@ -230,7 +237,9 @@ public class MealPlanServiceImpl implements MealPlanService {
             addIngredients(mealPlan.getDinner(), groceryItems);
         }
 
-        return new GroceryListResponseDTO(new ArrayList<>(groceryItems));
+        return new GroceryListResponseDTO(
+                new ArrayList<>(groceryItems)
+        );
     }
     @Override
     public NutritionSummaryResponseDTO getNutritionSummary(Long userId) {
@@ -379,6 +388,11 @@ Rules:
 - Boolean fields must be true/false.
 - Do not add extra text before or after the JSON.
 - Meals should be practical, healthy, affordable and suitable for India.
+- Meal names must be short, natural and easy to understand.
+- Keep meal names between 2 and 6 words.
+- Use locally familiar dishes based on the user's region.
+- Avoid fancy, luxury, premium, gourmet or marketing-style names.
+- Do not include preparation methods or long ingredient lists in the meal name.
 """.formatted(
                 preference.getDietType(),
                 preference.getGoal(),

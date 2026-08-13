@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import LogoutButton from "../../components/LogoutButton";
+
 import { useNavigate } from "react-router-dom";
 
 import {
     generateMealPlan,
-    getTodayMealPlan
+    getTodayMealPlan,
+
 } from "../../services/mealPlanService";
 
 
@@ -13,24 +14,27 @@ function Dashboard() {
     const navigate = useNavigate();
 
     const [mealPlan, setMealPlan] = useState(null);
-        useEffect(() => {
 
-            const loadTodayMealPlan = async () => {
+       useEffect(() => {
 
-                try {
+           const loadDashboardData = async () => {
 
-                    const data = await getTodayMealPlan();
+               try {
 
-                    setMealPlan(data);
+                   const mealData = await getTodayMealPlan();
+                   setMealPlan(mealData);
 
-                } catch (error) {
-                      console.error("Failed to load today's meal plan:", error);
-                  }
-            };
+               } catch (error) {
 
-            loadTodayMealPlan();
+                   console.error("Failed to load today's meal plan:", error);
+               }
 
-        }, []);
+
+           };
+
+           loadDashboardData();
+
+       }, []);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -64,79 +68,40 @@ const MealCard = ({ title, meal }) => {
     return (
         <div className="card shadow-sm p-4 rounded-4 h-100">
 
-            <h4 className="text-success fw-bold">
+            <h5 className="text-success fw-bold mb-3">
                 {title}
-            </h4>
+            </h5>
 
-            <hr />
-
-            <h5>{meal.mealName}</h5>
-
-            <p className="text-muted">
-                {meal.description}
-            </p>
-
-            <div className="row text-center mb-3">
-
-                <div className="col-4">
-                    <strong>{meal.calories}</strong>
-                    <small className="d-block text-muted">
-                        Calories
-                    </small>
-                </div>
-
-                <div className="col-4">
-                    <strong>{meal.protein}g</strong>
-                    <small className="d-block text-muted">
-                        Protein
-                    </small>
-                </div>
-
-                <div className="col-4">
-                    <strong>{meal.preparationTime} min</strong>
-                    <small className="d-block text-muted">
-                        Prep Time
-                    </small>
-                </div>
-
-            </div>
-
-            <p>
-                <strong>Ingredients:</strong><br />
-                {meal.ingredients}
-            </p>
-
-            <p>
-                <strong>Recipe:</strong><br />
-                {meal.recipe}
-            </p>
+            <h5 className="mb-0">
+                {meal.mealName}
+            </h5>
 
         </div>
     );
 };
+
     return (
 
         <div className="container py-5">
 
-            <div className="d-flex justify-content-between align-items-center mb-5">
+            <div className="d-flex justify-content-between align-items-center mb-4">
 
                 <div>
+                    <h2 className="fw-bold mb-1">
+                        🤖 AI Meal Planner
+                    </h2>
 
-                    <h1 className="fw-bold">
-
-                        👋 Welcome to MealMate AI
-
-                    </h1>
-
-                    <p className="text-muted">
-
+                    <p className="text-muted mb-0">
                         Your personalized AI nutrition dashboard.
-
                     </p>
-
                 </div>
 
-                <LogoutButton />
+                <button
+                    className="btn btn-outline-success"
+                    onClick={() => navigate("/preferences")}
+                >
+                    Complete Preferences
+                </button>
 
             </div>
 
@@ -146,7 +111,19 @@ const MealCard = ({ title, meal }) => {
 
                    <div className="card shadow-sm p-4 rounded-4">
 
-                       <h4>🍽️ Today's Meal</h4>
+                     <div className="d-flex justify-content-between align-items-center">
+
+                         <h4>🍽️ Today's Meal</h4>
+
+                         <button
+                             className="btn btn-outline-success"
+                             onClick={() => navigate("/today")}
+                         >
+                             View Full Plan
+                         </button>
+
+                     </div>
+
 
                        <hr />
 
@@ -198,76 +175,40 @@ const MealCard = ({ title, meal }) => {
 
                 <div className="col-md-6">
 
-                    <div className="card shadow-sm p-4 rounded-4">
-
-                        <h4>🤖 AI Meal Planner</h4>
-
-                        <hr />
+                    <div className="card shadow-sm p-4 rounded-4 mb-4">
 
                         {error && (
-                            <p className="text-danger">
+                            <p className="text-danger mb-3">
                                 {error}
                             </p>
                         )}
 
-                        {mealPlan ? (
-                            <div>
-                                <h5 className="text-success">
-                                    Your AI Meal Plan is Ready 🎉
-                                </h5>
-
-                                <p className="mb-3">
-                                    Personalized meals generated according to your preferences.
-                                </p>
-
-                                <button
-                                    className="btn btn-success"
-                                    onClick={handleGenerateMealPlan}
-                                    disabled={loading}
-                                >
-                                    {loading ? "Generating..." : "Generate Again"}
-                                </button>
-                            </div>
-                        ) : (
-                            <div>
-                                <p>
-                                    Generate a personalized meal plan using AI.
-                                </p>
-
-                                <button
-                                    className="btn btn-success"
-                                    onClick={handleGenerateMealPlan}
-                                    disabled={loading}
-                                >
-                                    {loading ? "Generating..." : "Generate Meal Plan"}
-                                </button>
-                            </div>
-                        )}
-
-                    </div>
-
-                </div>
-                <div className="col-md-12">
-
-                    <div className="card shadow-sm p-4 rounded-4">
-
                         <div className="d-flex justify-content-between align-items-center">
 
                             <div>
-
-                                <h4>⚙ Complete Your Preferences</h4>
+                                <h5 className="mb-1">
+                                    {mealPlan
+                                        ? "Your AI Meal Plan is Ready 🎉"
+                                        : "Create Your Personalized Meal Plan"}
+                                </h5>
 
                                 <p className="text-muted mb-0">
-                                    Improve AI meal recommendations by completing your profile.
+                                    {mealPlan
+                                        ? "Generate again anytime to get a new plan."
+                                        : "Generate a meal plan based on your preferences."}
                                 </p>
-
                             </div>
 
                             <button
                                 className="btn btn-success"
-                                onClick={() => navigate("/preferences")}
+                                onClick={handleGenerateMealPlan}
+                                disabled={loading}
                             >
-                                Complete Profile
+                                {loading
+                                    ? "Generating..."
+                                    : mealPlan
+                                        ? "Generate Again"
+                                        : "Generate Meal Plan"}
                             </button>
 
                         </div>
@@ -276,29 +217,27 @@ const MealCard = ({ title, meal }) => {
 
                 </div>
 
-                <div className="col-md-6">
 
-                    <div className="card shadow-sm p-4 rounded-4">
 
-                        <h4>🛒 Grocery List</h4>
 
-                        <hr />
+                <div className="col-md-12">
 
-                        <p>No grocery list available.</p>
+                    <div className="card shadow-sm p-4 rounded-4 h-100">
 
-                    </div>
+                    <h4>📅 Weekly Planner</h4>
 
-                </div>
+                    <hr />
 
-                <div className="col-md-6">
+                    <p className="text-muted">
+                        Plan and manage your meals for the entire week.
+                    </p>
 
-                    <div className="card shadow-sm p-4 rounded-4">
-
-                        <h4>📅 Weekly Planner</h4>
-
-                        <hr />
-
-                        <p>Your weekly meal plan will appear here.</p>
+                    <button
+                        className="btn btn-outline-success"
+                        onClick={() => navigate("/weekly")}
+                    >
+                        View Weekly Plan
+                    </button>
 
                     </div>
 

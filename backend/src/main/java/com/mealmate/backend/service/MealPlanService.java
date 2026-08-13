@@ -19,9 +19,9 @@ public interface MealPlanService {
 
     MealPlanResponseDTO getTodayMealPlan(Long userId);
 
-    List<MealPlanResponseDTO> getWeeklyMealPlans(Long userId);
+    List<MealPlanResponseDTO> getWeeklyMealPlans(String email);
 
-    GroceryListResponseDTO generateGroceryList(Long userId);
+    GroceryListResponseDTO generateGroceryList(String email);
 
     NutritionSummaryResponseDTO getNutritionSummary(Long userId);
 

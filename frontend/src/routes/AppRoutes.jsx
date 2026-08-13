@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Landing from "../pages/Landing/Landing";
 import Login from "../pages/Login/Login";
@@ -7,22 +7,8 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import ProtectedRoute from "./ProtectedRoute";
 import MainLayout from "../layouts/MainLayout";
 import Preferences from "../pages/Preferences/Preferences";
-
-
-function HomeRedirect() {
-
-    const token = localStorage.getItem("token");
-
-    if (token) {
-        return <Navigate to="/dashboard" replace />;
-    }
-
-    return (
-        <MainLayout>
-            <Landing />
-        </MainLayout>
-    );
-}
+import Today from "../pages/Today/Today";
+import Weekly from "../pages/Weekly/Weekly";
 
 
 function AppRoutes() {
@@ -34,7 +20,11 @@ function AppRoutes() {
 
                 <Route
                     path="/"
-                    element={<HomeRedirect />}
+                    element={
+                        <MainLayout>
+                            <Landing />
+                        </MainLayout>
+                    }
                 />
 
                 <Route
@@ -54,6 +44,27 @@ function AppRoutes() {
                         <ProtectedRoute>
                             <MainLayout>
                                 <Preferences />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/today"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <Today />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/weekly"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <Weekly />
                             </MainLayout>
                         </ProtectedRoute>
                     }

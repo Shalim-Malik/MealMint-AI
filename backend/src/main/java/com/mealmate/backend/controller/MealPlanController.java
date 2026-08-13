@@ -48,14 +48,15 @@ public class MealPlanController {
                 mealPlanService.getTodayMealPlan(authentication.getName())
         );
     }
-    @GetMapping("/weekly/{userId}")
+    @GetMapping("/weekly")
     public ResponseEntity<List<MealPlanResponseDTO>> getWeeklyMealPlans(
-            @PathVariable Long userId) {
+            Authentication authentication) {
 
         return ResponseEntity.ok(
-                mealPlanService.getWeeklyMealPlans(userId)
+                mealPlanService.getWeeklyMealPlans(authentication.getName())
         );
     }
+
 
     @GetMapping("/{id}")
     public ResponseEntity<MealPlanResponseDTO> getMealPlanById(
@@ -83,12 +84,12 @@ public class MealPlanController {
                 mealPlanService.generateMealPlan(authentication.getName())
         );
     }
-    @GetMapping("/grocery-list/{userId}")
+    @GetMapping("/grocery-list")
     public ResponseEntity<GroceryListResponseDTO> generateGroceryList(
-            @PathVariable Long userId) {
+            Authentication authentication) {
 
         return ResponseEntity.ok(
-                mealPlanService.generateGroceryList(userId)
+                mealPlanService.generateGroceryList(authentication.getName())
         );
     }
     @GetMapping("/nutrition-summary/{userId}")
