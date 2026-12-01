@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/preferences")
@@ -17,7 +18,7 @@ public class UserPreferenceController {
 
     @PostMapping
     public ResponseEntity<UserPreferenceResponseDTO> savePreference(
-            @RequestBody UserPreferenceRequestDTO requestDTO) {
+            @Valid @RequestBody UserPreferenceRequestDTO requestDTO) {
 
         return new ResponseEntity<>(
                 userPreferenceService.savePreference(requestDTO),
@@ -37,7 +38,7 @@ public class UserPreferenceController {
     @PutMapping("/{userId}")
     public ResponseEntity<UserPreferenceResponseDTO> updatePreference(
             @PathVariable Long userId,
-            @RequestBody UserPreferenceRequestDTO requestDTO) {
+            @Valid @RequestBody UserPreferenceRequestDTO requestDTO) {
 
         return ResponseEntity.ok(
                 userPreferenceService.updatePreference(userId, requestDTO)

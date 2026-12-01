@@ -119,7 +119,7 @@ function Today() {
             } catch (error) {
 
                 console.error(error);
-                setError("No meal plan found for today.");
+                setError(error.response?.data?.message || "No meal plan found for today.");
 
             } finally {
 

@@ -31,7 +31,8 @@ public class UserPreferenceServiceImpl implements UserPreferenceService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        UserPreference preference = new UserPreference();
+        UserPreference preference = userPreferenceRepository.findByUserId(user.getId())
+                .orElseGet(UserPreference::new);
         preference.setUser(user);
         preference.setDietType(requestDTO.getDietType());
         preference.setGoal(requestDTO.getGoal());
@@ -57,6 +58,7 @@ public class UserPreferenceServiceImpl implements UserPreferenceService {
 
         preference.setCity(requestDTO.getCity());
         preference.setState(requestDTO.getState());
+        preference.setRegion(requestDTO.getCity() + ", " + requestDTO.getState());
 
         preference.setHosteller(requestDTO.getHosteller());
         preference.setHostelMessTiming(requestDTO.getHostelMessTiming());

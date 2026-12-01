@@ -2,7 +2,7 @@ import axios from "axios";
 
 const api = axios.create({
 
-    baseURL: "http://localhost:8080",
+    baseURL: import.meta.env.VITE_API_URL || "http://localhost:8080",
 
     headers: {
         "Content-Type": "application/json"
@@ -23,6 +23,17 @@ api.interceptors.request.use(
     },
 
     (error) => {
+        return Promise.reject(error);
+    }
+);
+
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        if (error.response?.status === 401) {
+            localStorage.removeItem("token");
+            if (window.location.pathname !== "/login") window.location.assign("/login");
+        }
         return Promise.reject(error);
     }
 );

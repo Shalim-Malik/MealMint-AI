@@ -3,6 +3,8 @@ import { savePreferences } from "../../services/preferenceService";
 function Preferences() {
 
     const [showOptional, setShowOptional] = useState(false);
+    const [status, setStatus] = useState({ type: "", message: "" });
+    const [saving, setSaving] = useState(false);
 
     const [formData, setFormData] = useState({
         dietType: "",
@@ -12,7 +14,7 @@ function Preferences() {
         state: "",
         allergies: "",
         dislikedFoods: "",
-        mealsPerDay: "",
+        mealsPerDay: "3",
         spicyFood: false,
         seasonalFood: false,
         aiAutoUpdate: true
@@ -33,22 +35,21 @@ function Preferences() {
 
        e.preventDefault();
 
+       if (!formData.dietType || !formData.goal || !formData.budget || !formData.city.trim() || !formData.state.trim() || !formData.mealsPerDay) {
+           setStatus({ type: "error", message: "Please complete diet, goal, budget, city, state, and meals per day." });
+           return;
+       }
+
        try {
-
-           const response = await savePreferences(formData);
-
-           console.log(response);
-
-           alert("Preferences Saved Successfully");
+           setSaving(true);
+           setStatus({ type: "", message: "" });
+           await savePreferences({ ...formData, city: formData.city.trim(), state: formData.state.trim(), mealsPerDay: Number(formData.mealsPerDay) });
+           setStatus({ type: "success", message: "Preferences saved. Your meal plan can now be personalized." });
 
        } catch (error) {
-
-           console.error(error);
-
-           alert(
-               error.response?.data?.message ||
-               "Failed to save preferences"
-           );
+           setStatus({ type: "error", message: error.response?.data?.message || "We couldn't save your preferences. Please try again." });
+       } finally {
+           setSaving(false);
        }
    };
 
@@ -70,7 +71,9 @@ function Preferences() {
                             Tell us a few things to make your AI recommendations better.
                         </p>
 
-                        <form onSubmit={handleSubmit}>
+                        <form onSubmit={handleSubmit} noValidate>
+
+                            {status.message && <div className={`alert ${status.type === "success" ? "alert-success" : "alert-danger"}`} role="alert">{status.message}</div>}
 
                             {/* QUICK PREFERENCES */}
 
@@ -91,6 +94,7 @@ function Preferences() {
                                     name="dietType"
                                     value={formData.dietType}
                                     onChange={handleChange}
+                                    required
                                 >
 
                                     <option value="">Select</option>
@@ -116,6 +120,7 @@ function Preferences() {
                                     name="goal"
                                     value={formData.goal}
                                     onChange={handleChange}
+                                    required
                                 >
 
                                     <option value="">Select</option>
@@ -140,6 +145,7 @@ function Preferences() {
                                     name="budget"
                                     value={formData.budget}
                                     onChange={handleChange}
+                                    required
                                 >
 
                                     <option value="">Select</option>
@@ -168,6 +174,7 @@ function Preferences() {
                                         placeholder="Greater Noida"
                                         value={formData.city}
                                         onChange={handleChange}
+                                        required
                                     />
 
                                 </div>
@@ -185,6 +192,7 @@ function Preferences() {
                                         placeholder="Uttar Pradesh"
                                         value={formData.state}
                                         onChange={handleChange}
+                                        required
                                     />
 
                                 </div>
@@ -276,6 +284,7 @@ function Preferences() {
                                                 name="mealsPerDay"
                                                 value={formData.mealsPerDay}
                                                 onChange={handleChange}
+                                                required
                                             >
 
                                                 <option value="">Select</option>
@@ -364,8 +373,9 @@ function Preferences() {
                                 <button
                                     type="submit"
                                     className="btn btn-success w-50"
+                                    disabled={saving}
                                 >
-                                    Save Preferences
+                                    {saving ? "Saving…" : "Save Preferences"}
                                 </button>
 
                             </div>

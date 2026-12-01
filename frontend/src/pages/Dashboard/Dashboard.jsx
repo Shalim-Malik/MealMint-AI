@@ -33,7 +33,7 @@ function Dashboard() {
 
     async function handleGenerateMealPlan() {
         try { setLoading(true); setError(""); setMealPlan(await generateMealPlan()); }
-        catch (requestError) { console.error(requestError); setError("Unable to generate your meal plan. Please try again."); }
+        catch (requestError) { console.error(requestError); setError(requestError.response?.data?.message || "Unable to generate your meal plan. Please try again."); }
         finally { setLoading(false); }
     }
 

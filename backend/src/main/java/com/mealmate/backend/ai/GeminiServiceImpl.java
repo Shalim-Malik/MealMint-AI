@@ -59,8 +59,12 @@ public class GeminiServiceImpl implements GeminiService {
 
             JsonNode root = objectMapper.readTree(response.getBody());
 
-            return root.path("candidates")
-                    .get(0)
+            JsonNode candidates = root.path("candidates");
+            if (!candidates.isArray() || candidates.isEmpty()) {
+                throw new RuntimeException("The AI service returned no meal suggestions. Please try again.");
+            }
+
+            return candidates.get(0)
                     .path("content")
                     .path("parts")
                     .get(0)
@@ -94,7 +98,11 @@ public class GeminiServiceImpl implements GeminiService {
 
         try {
             JsonNode root = new ObjectMapper().readTree(response.getBody());
-            return root.path("candidates").get(0).path("content").path("parts").get(0).path("text").asText();
+            JsonNode candidates = root.path("candidates");
+            if (!candidates.isArray() || candidates.isEmpty()) {
+                throw new RuntimeException("The AI service returned no recipe suggestion. Please try again.");
+            }
+            return candidates.get(0).path("content").path("parts").get(0).path("text").asText();
         } catch (Exception e) {
             throw new RuntimeException("Failed to parse image recipe response", e);
         }

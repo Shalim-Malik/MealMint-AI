@@ -70,9 +70,7 @@ function Weekly() {
                     error
                 );
 
-                setError(
-                    "Unable to load your weekly meal plan."
-                );
+                setError(error.response?.data?.message || "Unable to load your weekly meal plan.");
 
             } finally {
 
