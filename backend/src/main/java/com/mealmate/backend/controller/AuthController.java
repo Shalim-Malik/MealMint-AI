@@ -4,6 +4,7 @@ import com.mealmate.backend.dto.LoginRequestDTO;
 import com.mealmate.backend.dto.LoginResponseDTO;
 import com.mealmate.backend.service.AuthService;
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import com.mealmate.backend.dto.SignupRequestDTO;
 import com.mealmate.backend.dto.SignupResponseDTO;
@@ -16,12 +17,12 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/login")
-    public LoginResponseDTO login(@RequestBody LoginRequestDTO requestDTO) {
+    public LoginResponseDTO login(@Valid @RequestBody LoginRequestDTO requestDTO) {
         return authService.login(requestDTO);
     }
     @PostMapping("/signup")
     public SignupResponseDTO signup(
-            @RequestBody SignupRequestDTO requestDTO
+            @Valid @RequestBody SignupRequestDTO requestDTO
     ) {
 
         return authService.signup(requestDTO);

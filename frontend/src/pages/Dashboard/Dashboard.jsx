@@ -52,7 +52,7 @@ const handleGenerateMealPlan = async () => {
     } catch (error) {
 
         console.error(error);
-        setError("Unable to generate meal plan.");
+        setError(error.response?.data?.message || "Unable to generate your meal plan right now. Please check your preferences and try again.");
 
     } finally {
 

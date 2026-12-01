@@ -1,10 +1,15 @@
 package com.mealmate.backend.dto;
 
 import lombok.Data;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 @Data
 public class LoginRequestDTO {
 
+    @NotBlank(message = "Email is required")
+    @Email(message = "Enter a valid email address")
     private String email;
+    @NotBlank(message = "Password is required")
     private String password;
 }

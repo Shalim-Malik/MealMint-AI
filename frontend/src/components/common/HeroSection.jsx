@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import heroImg from "../../assets/images/hero.png";
 
 function HeroSection() {
@@ -50,13 +51,11 @@ function HeroSection() {
 
                         <div className="d-flex flex-wrap gap-3 mb-5">
 
-                            <button className="btn btn-success btn-lg rounded-pill px-5">
+                            <Link to="/signup" className="btn btn-success btn-lg rounded-pill px-5">
                                 Get Started
-                            </button>
+                            </Link>
 
-                            <button className="btn btn-outline-dark btn-lg rounded-pill px-5">
-                                Watch Demo
-                            </button>
+                            <a href="#features" className="btn btn-outline-dark btn-lg rounded-pill px-5">Explore features</a>
 
                         </div>
 

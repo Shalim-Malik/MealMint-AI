@@ -20,14 +20,17 @@ public class GeminiServiceImpl implements GeminiService {
     @Value("${gemini.api.key}")
     private String apiKey;
 
+    @Value("${gemini.model:gemini-3.8-flash}")
+    private String model;
+
     private final RestTemplate restTemplate;
 
     @Override
     public String generateContent(String prompt) {
 
         String url =
-                "https://generativelanguage.googleapis.com/v1/models/gemini-3.6-flash:generateContent?key="
-                        + apiKey;
+                "https://generativelanguage.googleapis.com/v1/models/" + model
+                        + ":generateContent?key=" + apiKey;
 
         Map<String, Object> requestBody = Map.of(
                 "contents",
@@ -55,8 +58,12 @@ public class GeminiServiceImpl implements GeminiService {
 
             JsonNode root = objectMapper.readTree(response.getBody());
 
-            return root.path("candidates")
-                    .get(0)
+            JsonNode candidates = root.path("candidates");
+            if (!candidates.isArray() || candidates.isEmpty()) {
+                throw new RuntimeException("The AI service returned no meal suggestions. Please try again.");
+            }
+
+            return candidates.get(0)
                     .path("content")
                     .path("parts")
                     .get(0)

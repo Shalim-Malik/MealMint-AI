@@ -22,7 +22,7 @@ const token = localStorage.getItem("token");
                     className="navbar-brand fw-bold fs-3 text-success"
                     to="/"
                 >
-                    🍃 MealMate AI
+                    <span className="brand-mark">m</span> MealMate AI
                 </Link>
 
                 <button
@@ -104,9 +104,9 @@ const token = localStorage.getItem("token");
                  <li className="nav-item mx-2">
                      <Link
                          className="nav-link fw-semibold text-dark"
-                         to="/profile"
+                        to="/today"
                      >
-                         Profile
+                        Today
                      </Link>
                  </li>
 
