@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.Map;
+import java.util.Base64;
 
 @Service
 @RequiredArgsConstructor
@@ -20,13 +21,16 @@ public class GeminiServiceImpl implements GeminiService {
     @Value("${gemini.api.key}")
     private String apiKey;
 
+    @Value("${gemini.model:gemini-3.8-flash}")
+    private String model;
+
     private final RestTemplate restTemplate;
 
     @Override
     public String generateContent(String prompt) {
 
         String url =
-                "https://generativelanguage.googleapis.com/v1/models/gemini-3.6-flash:generateContent?key="
+                "https://generativelanguage.googleapis.com/v1/models/" + model + ":generateContent?key="
                         + apiKey;
 
         Map<String, Object> requestBody = Map.of(
@@ -65,6 +69,34 @@ public class GeminiServiceImpl implements GeminiService {
 
         } catch (Exception e) {
             throw new RuntimeException("Failed to parse Gemini response", e);
+        }
+    }
+
+    @Override
+    public String generateRecipeFromImage(byte[] image, String mimeType) {
+        String prompt = "Analyze this food photo and suggest a practical recipe. Return only valid JSON with this exact shape: "
+                + "{\"title\": string, \"ingredients\": [string], \"instructions\": [string], \"note\": string}. "
+                + "Be clear that the result is an estimate from the photo; do not invent certainty about allergens or exact nutrition.";
+
+        Map<String, Object> requestBody = Map.of(
+                "contents", new Object[]{Map.of("parts", new Object[]{
+                        Map.of("text", prompt),
+                        Map.of("inline_data", Map.of("mime_type", mimeType, "data", Base64.getEncoder().encodeToString(image)))
+                })},
+                "generationConfig", Map.of("responseMimeType", "application/json")
+        );
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        ResponseEntity<String> response = restTemplate.postForEntity(
+                "https://generativelanguage.googleapis.com/v1/models/" + model + ":generateContent?key=" + apiKey,
+                new HttpEntity<>(requestBody, headers), String.class);
+
+        try {
+            JsonNode root = new ObjectMapper().readTree(response.getBody());
+            return root.path("candidates").get(0).path("content").path("parts").get(0).path("text").asText();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to parse image recipe response", e);
         }
     }
 }

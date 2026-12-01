@@ -9,6 +9,7 @@ import MainLayout from "../layouts/MainLayout";
 import Preferences from "../pages/Preferences/Preferences";
 import Today from "../pages/Today/Today";
 import Weekly from "../pages/Weekly/Weekly";
+import ImageRecipe from "../pages/ImageRecipe/ImageRecipe";
 
 
 function AppRoutes() {
@@ -65,6 +66,16 @@ function AppRoutes() {
                         <ProtectedRoute>
                             <MainLayout>
                                 <Weekly />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/image-recipe"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <ImageRecipe />
                             </MainLayout>
                         </ProtectedRoute>
                     }

@@ -3,15 +3,11 @@ import Footer from "../components/layout/Footer";
 
 function MainLayout({ children }) {
     return (
-        <>
+        <div className="app-shell">
             <Navbar />
-
-            <main className="container mt-4">
-                {children}
-            </main>
-
+            <main>{children}</main>
             <Footer />
-        </>
+        </div>
     );
 }
 

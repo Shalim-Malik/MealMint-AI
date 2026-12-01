@@ -1,139 +1,60 @@
 import { Link, useNavigate } from "react-router-dom";
 
-
 function Navbar() {
-const navigate = useNavigate();
-const token = localStorage.getItem("token");
+    const navigate = useNavigate();
+    const token = localStorage.getItem("token");
+
     return (
+        <header className="site-header">
+            <nav className="navbar navbar-expand-lg">
+                <div className="container">
+                    <Link className="navbar-brand brand-lockup" to="/" aria-label="MealMate AI home">
+                        <span className="brand-mark">m</span>
+                        <span>MealMate<span className="brand-ai">AI</span></span>
+                    </Link>
 
-        <nav
-            className="navbar navbar-expand-lg sticky-top"
-            style={{
-                background: "rgba(255,255,255,.85)",
-                backdropFilter: "blur(20px)",
-                boxShadow: "0 8px 30px rgba(0,0,0,.06)",
-                padding: "18px 0"
-            }}
-        >
+                    <button
+                        className="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mealMateNav"
+                        aria-controls="mealMateNav"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation"
+                    >
+                        <span className="navbar-toggler-icon" />
+                    </button>
 
-            <div className="container">
-
-                <Link
-                    className="navbar-brand fw-bold fs-3 text-success"
-                    to="/"
-                >
-                    🍃 MealMate AI
-                </Link>
-
-                <button
-                    className="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav"
-                >
-
-                    <span className="navbar-toggler-icon"></span>
-
-                </button>
-
-                <div
-                    className="collapse navbar-collapse"
-                    id="navbarNav"
-                >
-
-     <ul className="navbar-nav ms-auto align-items-center">
-
-         {!token ? (
-             <>
-                 <li className="nav-item mx-2">
-                     <Link
-                         className="nav-link fw-semibold text-dark"
-                         to="/"
-                     >
-                         Home
-                     </Link>
-                 </li>
-
-                 <li className="nav-item mx-2">
-                     <a
-                         className="nav-link fw-semibold text-dark"
-                         href="#features"
-                     >
-                         Features
-                     </a>
-                 </li>
-
-                 <li className="nav-item mx-2">
-                     <Link
-                         className="nav-link fw-semibold text-dark"
-                         to="/login"
-                     >
-                         Login
-                     </Link>
-                 </li>
-
-                 <li className="nav-item ms-3">
-                     <Link
-                         to="/signup"
-                         className="btn btn-success rounded-pill px-4"
-                     >
-                         Get Started
-                     </Link>
-                 </li>
-             </>
-         ) : (
-             <>
-                 <li className="nav-item mx-2">
-                     <Link
-                         className="nav-link fw-semibold text-dark"
-                         to="/dashboard"
-                     >
-                         Dashboard
-                     </Link>
-                 </li>
-
-                 <li className="nav-item mx-2">
-                     <Link
-                         className="nav-link fw-semibold text-dark"
-                         to="/preferences"
-                     >
-                         Preferences
-                     </Link>
-                 </li>
-
-                 <li className="nav-item mx-2">
-                     <Link
-                         className="nav-link fw-semibold text-dark"
-                         to="/profile"
-                     >
-                         Profile
-                     </Link>
-                 </li>
-
-                 <li className="nav-item ms-3">
-                     <button
-                         className="btn btn-danger rounded-pill px-4"
-                         onClick={() => {
-                             localStorage.removeItem("token");
-                             navigate("/login");
-                         }}
-                     >
-                         Logout
-                     </button>
-                 </li>
-             </>
-         )}
-
-     </ul>
-
+                    <div className="collapse navbar-collapse" id="mealMateNav">
+                        <ul className="navbar-nav ms-auto align-items-lg-center nav-links">
+                            {!token ? (
+                                <>
+                                    <li className="nav-item"><Link className="nav-link" to="/">Home</Link></li>
+                                    <li className="nav-item"><a className="nav-link" href="/#features">Features</a></li>
+                                    <li className="nav-item"><a className="nav-link" href="/#how-it-works">How it works</a></li>
+                                    <li className="nav-item nav-login"><Link className="nav-link" to="/login">Log in</Link></li>
+                                    <li className="nav-item"><Link to="/signup" className="btn btn-primary-green nav-cta">Get started <span aria-hidden="true">↗</span></Link></li>
+                                </>
+                            ) : (
+                                <>
+                                    <li className="nav-item"><Link className="nav-link" to="/dashboard">Dashboard</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" to="/preferences">Preferences</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" to="/today">Today</Link></li>
+                                    <li className="nav-item"><Link className="nav-link" to="/weekly">Weekly plan</Link></li>
+                                    <li className="nav-item">
+                                        <button className="btn btn-outline-green nav-cta" onClick={() => {
+                                            localStorage.removeItem("token");
+                                            navigate("/login");
+                                        }}>Log out</button>
+                                    </li>
+                                </>
+                            )}
+                        </ul>
+                    </div>
                 </div>
-
-            </div>
-
-        </nav>
-
+            </nav>
+        </header>
     );
-
 }
 
 export default Navbar;
