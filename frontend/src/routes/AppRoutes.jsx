@@ -1,33 +1,36 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Landing from "../pages/Landing/Landing";
 import Login from "../pages/Login/Login";
 import Signup from "../pages/Signup/Signup";
 import Dashboard from "../pages/Dashboard/Dashboard";
+import Profile from "../pages/Profile/Profile";
+
 import ProtectedRoute from "./ProtectedRoute";
 import MainLayout from "../layouts/MainLayout";
+
 import Preferences from "../pages/Preferences/Preferences";
 import Today from "../pages/Today/Today";
 import Weekly from "../pages/Weekly/Weekly";
 import ImageRecipe from "../pages/ImageRecipe/ImageRecipe";
 
-
 function AppRoutes() {
-
     return (
         <BrowserRouter>
-
             <Routes>
 
+                {/* Public Home Page */}
                 <Route
                     path="/"
                     element={
-                        <MainLayout>
+                        <MainLayout showFooter>
                             <Landing />
                         </MainLayout>
                     }
                 />
 
+                {/* User Dashboard */}
                 <Route
                     path="/dashboard"
                     element={
@@ -39,6 +42,19 @@ function AppRoutes() {
                     }
                 />
 
+                {/* User Profile */}
+                <Route
+                    path="/profile"
+                    element={
+                    <ProtectedRoute>
+                        <MainLayout>
+                            <Profile />
+                        </MainLayout>
+                    </ProtectedRoute>
+                    }
+                />
+
+                {/* Food Preferences */}
                 <Route
                     path="/preferences"
                     element={
@@ -49,6 +65,8 @@ function AppRoutes() {
                         </ProtectedRoute>
                     }
                 />
+
+                {/* Today's Meals */}
                 <Route
                     path="/today"
                     element={
@@ -60,6 +78,7 @@ function AppRoutes() {
                     }
                 />
 
+                {/* Weekly Planner */}
                 <Route
                     path="/weekly"
                     element={
@@ -70,6 +89,8 @@ function AppRoutes() {
                         </ProtectedRoute>
                     }
                 />
+
+                {/* Recipe from Image */}
                 <Route
                     path="/image-recipe"
                     element={
@@ -81,20 +102,14 @@ function AppRoutes() {
                     }
                 />
 
-                <Route
-                    path="/login"
-                    element={<Login />}
-                />
-
-                <Route
-                    path="/signup"
-                    element={<Signup />}
-                />
+                {/* Authentication */}
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<Signup />} />
 
             </Routes>
-
         </BrowserRouter>
     );
 }
 
 export default AppRoutes;
+

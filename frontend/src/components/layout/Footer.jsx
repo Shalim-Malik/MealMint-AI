@@ -6,7 +6,7 @@ function Footer() {
             <div className="container">
                 <div className="row gy-4 footer-main">
                     <div className="col-lg-5">
-                        <Link className="brand-lockup footer-brand" to="/"><span className="brand-mark">m</span><span>MealMate<span className="brand-ai">AI</span></span></Link>
+                        <Link className="brand-lockup footer-brand" to="/"><span className="brand-mark">m</span><span>MealMint<span className="brand-ai">AI</span></span></Link>
                         <p className="footer-description">A little inspiration for a more thoughtful, feel-good food routine.</p>
                     </div>
                     <div className="col-6 col-lg-2 offset-lg-1">

@@ -3,6 +3,7 @@ package com.mealmate.backend.ai;
 import com.mealmate.backend.dto.GeminiRequestDTO;
 import com.mealmate.backend.dto.GeminiResponseDTO;
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -13,7 +14,7 @@ public class GeminiController {
     private final GeminiService geminiService;
 
     @PostMapping("/generate")
-    public GeminiResponseDTO generate(@RequestBody GeminiRequestDTO request) {
+    public GeminiResponseDTO generate(@Valid @RequestBody GeminiRequestDTO request) {
 
         String response = geminiService.generateContent(request.getPrompt());
 

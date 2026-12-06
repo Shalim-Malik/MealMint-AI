@@ -1,10 +1,16 @@
+
 package com.mealmate.backend.controller;
 
 import com.mealmate.backend.dto.UserRequestDTO;
 import com.mealmate.backend.dto.UserResponseDTO;
+import com.mealmate.backend.dto.ProfileUpdateRequestDTO;
 import com.mealmate.backend.service.UserService;
+
 import jakarta.validation.Valid;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,6 +23,29 @@ public class UserController {
 
     public UserController(UserService userService) {
         this.userService = userService;
+    }
+
+    // Get logged-in user's profile
+    @GetMapping("/me")
+    public UserResponseDTO getMyProfile(
+            @AuthenticationPrincipal UserDetails userDetails) {
+
+        return userService.getUserByEmail(userDetails.getUsername());
+    }
+
+    // Update logged-in user's profile
+    @PutMapping("/me")
+    public ResponseEntity<UserResponseDTO> updateMyProfile(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @Valid @RequestBody ProfileUpdateRequestDTO requestDTO) {
+
+        UserResponseDTO updatedProfile =
+                userService.updateMyProfile(
+                        userDetails.getUsername(),
+                        requestDTO
+                );
+
+        return ResponseEntity.ok(updatedProfile);
     }
 
     @PostMapping
@@ -41,7 +70,9 @@ public class UserController {
             @PathVariable Long id,
             @Valid @RequestBody UserRequestDTO requestDTO) {
 
-        return ResponseEntity.ok(userService.updateUser(id, requestDTO));
+        return ResponseEntity.ok(
+                userService.updateUser(id, requestDTO)
+        );
     }
 
     @DeleteMapping("/{id}")

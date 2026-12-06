@@ -98,7 +98,7 @@ public class GlobalExceptionHandler {
         response.put("timestamp", LocalDateTime.now());
         response.put("status", HttpStatus.BAD_REQUEST.value());
         response.put("error", "Bad Request");
-        response.put("message", ex.getMessage());
+        response.put("message", "Request could not be completed.");
 
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
 
@@ -123,9 +123,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleAllExceptions(
             Exception ex) {
-
-        // Console me complete error print hogi
-        ex.printStackTrace();
 
         Map<String, Object> response = new LinkedHashMap<>();
 

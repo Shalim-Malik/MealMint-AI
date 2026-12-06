@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 @RestController
 @RequestMapping("/api/preferences")
@@ -27,6 +28,7 @@ public class UserPreferenceController {
     }
 
     @GetMapping("/{userId}")
+    @PreAuthorize("@resourceAccess.isCurrentUser(#p0, authentication)")
     public ResponseEntity<UserPreferenceResponseDTO> getPreferenceByUserId(
             @PathVariable Long userId) {
 
@@ -36,6 +38,7 @@ public class UserPreferenceController {
     }
 
     @PutMapping("/{userId}")
+    @PreAuthorize("@resourceAccess.isCurrentUser(#p0, authentication)")
     public ResponseEntity<UserPreferenceResponseDTO> updatePreference(
             @PathVariable Long userId,
             @Valid @RequestBody UserPreferenceRequestDTO requestDTO) {
@@ -46,6 +49,7 @@ public class UserPreferenceController {
     }
 
     @DeleteMapping("/{userId}")
+    @PreAuthorize("@resourceAccess.isCurrentUser(#p0, authentication)")
     public ResponseEntity<String> deletePreference(
             @PathVariable Long userId) {
 

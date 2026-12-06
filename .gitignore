@@ -6,6 +6,15 @@
 target/
 *.class
 
+# JavaScript
+node_modules/
+dist/
+
+# Environment files and local configuration
+.env
+.env.*
+!.env.example
+
 # Logs
 *.log
 

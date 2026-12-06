@@ -1,0 +1,42 @@
+
+.preferences-page {
+    min-height: 80vh;
+    background: #f7faf7;
+}
+
+.preferences-icon {
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: #e7f5e9;
+    font-size: 30px;
+}
+
+.optional-preferences {
+    background: #f7faf7;
+    border: 1px solid #e2eee3;
+}
+
+.preferences-page .form-control,
+.preferences-page .form-select {
+    border-color: #dce5dc;
+    border-radius: 10px;
+}
+
+.preferences-page .form-control:focus,
+.preferences-page .form-select:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.12);
+}
+
+.preferences-page .form-check-input:checked {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.preferences-page .btn-success {
+    border-radius: 10px;
+}

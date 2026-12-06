@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -18,6 +19,7 @@ public class MealPlanController {
     private final MealPlanService mealPlanService;
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<MealPlanResponseDTO> createMealPlan(
             @RequestBody MealPlanRequestDTO requestDTO) {
 
@@ -28,6 +30,7 @@ public class MealPlanController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<MealPlanResponseDTO>> getAllMealPlans() {
 
         return ResponseEntity.ok(
@@ -35,6 +38,7 @@ public class MealPlanController {
         );
     }
     @GetMapping("/today/{userId}")
+    @PreAuthorize("@resourceAccess.isCurrentUser(#p0, authentication)")
     public ResponseEntity<MealPlanResponseDTO> getTodayMealPlan(
             @PathVariable Long userId) {
 
@@ -59,6 +63,7 @@ public class MealPlanController {
 
 
     @GetMapping("/{id}")
+    @PreAuthorize("@resourceAccess.ownsMealPlan(#p0, authentication)")
     public ResponseEntity<MealPlanResponseDTO> getMealPlanById(
             @PathVariable Long id) {
 
@@ -68,6 +73,7 @@ public class MealPlanController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("@resourceAccess.canUpdateMealPlan(#p0, #p1.userId, authentication)")
     public ResponseEntity<MealPlanResponseDTO> updateMealPlan(
             @PathVariable Long id,
             @RequestBody MealPlanRequestDTO requestDTO) {
@@ -93,6 +99,7 @@ public class MealPlanController {
         );
     }
     @GetMapping("/nutrition-summary/{userId}")
+    @PreAuthorize("@resourceAccess.isCurrentUser(#p0, authentication)")
     public ResponseEntity<NutritionSummaryResponseDTO> getNutritionSummary(
             @PathVariable Long userId) {
 
@@ -101,6 +108,7 @@ public class MealPlanController {
         );
     }
     @DeleteMapping("/{id}")
+    @PreAuthorize("@resourceAccess.ownsMealPlan(#p0, authentication)")
     public ResponseEntity<String> deleteMealPlan(
             @PathVariable Long id) {
 

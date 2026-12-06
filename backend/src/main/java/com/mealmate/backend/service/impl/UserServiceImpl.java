@@ -13,6 +13,7 @@ import com.mealmate.backend.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import com.mealmate.backend.dto.ProfileUpdateRequestDTO;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -68,6 +69,38 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public UserResponseDTO updateMyProfile(
+            String email,
+            ProfileUpdateRequestDTO requestDTO) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
+
+        String phoneNumber = requestDTO.getPhoneNumber().trim();
+
+        if (userRepository.existsByPhoneNumberAndIdNot(
+                phoneNumber, user.getId())) {
+            throw new DuplicatePhoneException(
+                    "Phone number already exists.");
+        }
+
+        user.setFullName(requestDTO.getFullName().trim());
+        user.setPhoneNumber(phoneNumber);
+        user.setDateOfBirth(requestDTO.getDateOfBirth());
+        user.setGender(requestDTO.getGender());
+        user.setHeightCm(requestDTO.getHeightCm());
+        user.setWeightKg(requestDTO.getWeightKg());
+        user.setCity(requestDTO.getCity());
+        user.setState(requestDTO.getState());
+        user.setCountry(requestDTO.getCountry());
+
+        User updatedUser = userRepository.save(user);
+
+        return mapToResponse(updatedUser);
+    }
+
+    @Override
     public List<UserResponseDTO> getAllUsers() {
 
         return userRepository.findAll()
@@ -80,6 +113,15 @@ public class UserServiceImpl implements UserService {
     public UserResponseDTO getUserById(Long id) {
 
         User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        return mapToResponse(user);
+    }
+
+    @Override
+    public UserResponseDTO getUserByEmail(String email) {
+
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         return mapToResponse(user);
