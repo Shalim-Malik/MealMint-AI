@@ -12,6 +12,9 @@ import com.mealmate.backend.repository.UserRepository;
 import com.mealmate.backend.service.MealPlanService;
 import lombok.RequiredArgsConstructor;
 import java.time.LocalDate;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import com.mealmate.backend.repository.UserPreferenceRepository;
 import com.mealmate.backend.ai.GeminiService;
@@ -119,9 +122,9 @@ public class MealPlanServiceImpl implements MealPlanService {
     @Override
     public List<MealPlanResponseDTO> getWeeklyMealPlans(String email) {
 
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("User not found"));
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        User user = userRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         return mealPlanRepository
                 .findByUserIdOrderByMealDateDesc(user.getId())
@@ -406,12 +409,19 @@ Rules:
         );
         String aiResponse = geminiService.generateContent(prompt);
 
+// Markdown fences clean karo agar AI ne bheje hon
+        String cleanedJson = aiResponse
+                .replaceAll("(?s)^```json\\s*", "")
+                .replaceAll("(?s)^```\\s*", "")
+                .replaceAll("(?s)\\s*```$", "")
+                .trim();
+
         ObjectMapper objectMapper = new ObjectMapper();
         GenerateMealPlanResponseDTO response;
 
         try {
             response = objectMapper.readValue(
-                    aiResponse,
+                    cleanedJson,
                     GenerateMealPlanResponseDTO.class
             );
         } catch (Exception e) {

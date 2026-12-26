@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Entity
 @Table(name = "meals")
+
 public class Meal {
 
     @Id
@@ -19,7 +20,7 @@ public class Meal {
 
     @Column(nullable = false)
     private String mealName;
-
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     private String category;

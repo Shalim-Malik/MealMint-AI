@@ -27,7 +27,7 @@ public class GeminiServiceImpl implements GeminiService {
     @Value("${gemini.api.key}")
     private String apiKey;
 
-    @Value("${gemini.model:gemini-3.8-flash}")
+    @Value("${gemini.model:gemini-2.5-flash}")
     private String model;
 
     private final RestTemplate restTemplate;
@@ -71,9 +71,8 @@ public class GeminiServiceImpl implements GeminiService {
     @Override
     public String generateContent(String prompt) {
 
-        String url =
-                "https://generativelanguage.googleapis.com/v1/models/"
-                        + model + ":generateContent?key=" + apiKey;
+        String url = "https://generativelanguage.googleapis.com/v1beta/models/"
+                + model + ":generateContent?key=" + apiKey;
 
         Map<String, Object> requestBody = Map.of(
                 "contents",
@@ -165,9 +164,8 @@ public class GeminiServiceImpl implements GeminiService {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String url =
-                "https://generativelanguage.googleapis.com/v1/models/"
-                        + model + ":generateContent?key=" + apiKey;
+        String url = "https://generativelanguage.googleapis.com/v1beta/models/"
+                + model + ":generateContent?key=" + apiKey;
 
         ResponseEntity<String> response = callGemini(
                 url,
